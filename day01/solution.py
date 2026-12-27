@@ -1,29 +1,34 @@
-from collections import Counter
+# Advent of Code 2026 - Day 1: Dusty Shed
+
+def solve(ids):
+    # count how many times each id comes
+    count = {}
+    for i in ids:
+        if i in count:
+            count[i] += 1
+        else:
+            count[i] = 1
+
+    # sort ids by their count, highest first
+    ranked = sorted(count, key=count.get, reverse=True)
+
+    # part 1 - top 3 ids, part 2 - last 3 ids
+    part1 = ranked[0] * ranked[1] * ranked[2]
+    part2 = ranked[-1] * ranked[-2] * ranked[-3]
+    return part1, part2
 
 
-def multiply(pairs):
-    answer = 1
-    for number, count in pairs:
-        answer *= number
-    return answer
-
-
-def part1(ids):
-    return multiply(Counter(ids).most_common(3))
-
-
-def part2(ids):
-    # most_common() sorts from most to least, so the last 3 are the rarest
-    return multiply(Counter(ids).most_common()[-3:])
-
-
+# check with the example from the puzzle first
 example = [57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43,
            76, 43, 78, 57, 45, 57, 76, 43, 43, 76]
-assert part1(example) == 186276
-assert part2(example) == 193050
+assert solve(example) == (186276, 193050)
 
-if __name__ == "__main__":
-    with open("input.txt") as file:
-        ids = [int(line) for line in file]
-    print("Part 1:", part1(ids))
-    print("Part 2:", part2(ids))
+# now the real input
+ids = []
+with open("input.txt") as f:
+    for line in f:
+        ids.append(int(line))
+
+part1, part2 = solve(ids)
+print("Part 1:", part1)
+print("Part 2:", part2)
